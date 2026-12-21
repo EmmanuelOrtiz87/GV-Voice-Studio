@@ -1,2 +1,2 @@
-import {prepareCpu} from './scripts/voicebox-cpu.js';
+import { prepareCpu } from './scripts/voicebox-cpu.js';
 await prepareCpu();

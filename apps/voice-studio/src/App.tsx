@@ -86,7 +86,7 @@ function AppShell(): import('react').ReactElement {
       </header>
 
       <main className="vs-main">
-        <span className="vs-eyebrow">STACK LOCAL · 100% PRIVADO</span>
+        <span className="vs-eyebrow">{t.localBadge}</span>
         <h1>VOICE <span className="vs-title-accent">STUDIO</span></h1>
         <p className="vs-subtitle">{t.subtitle}</p>
         <div hidden={tab !== 'samples'}>
@@ -108,8 +108,8 @@ function AppShell(): import('react').ReactElement {
         <span className="gv-footer-brand">
           Gentle<span>Vanguard</span>
         </span>{' '}
-        · <span>Voz nativa del stack — clonación con autorización</span> ·
-        <span>local-first: tus muestras nunca salen de tu máquina</span>
+        · <span>{t.permissionNote}</span> ·
+        <span>{t.storageNote}</span>
       </footer>
     </div>
   );
