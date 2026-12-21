@@ -8,7 +8,7 @@ import { runSync } from '../src/core/run-command.js';
 const revision = '7b570438da7565e849ec08b16a469339985eaf8c';
 const sourceHash = 'd11c0a5be26031e81888c1b838c3fa6d4354d04eb7f031310d488b3c312255a1';
 const backendHash = '90ade7a45418fd50ed59a89e948e4f2758a0ddd12423d24196da0c042f51e8e0';
-const lockHash = '3e085066a7d786dcdb1b2a932c48ce3688c6144f12e6005852efda3ee650baee';
+const lockHash = 'f0cc9d0c1e615e9b0f2a5697e830ab07b701656da1e14008fce78491616eacf2';
 const lock = join(import.meta.dirname, '../apps/voice-studio/voicebox-cpu.lock');
 const home = join(import.meta.dirname, '../.runtime/voicebox-runtime/fast-060');
 const python = join(home, 'env/Scripts/python.exe');
