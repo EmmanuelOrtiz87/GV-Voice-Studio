@@ -7,8 +7,8 @@ Studio podés grabar una muestra, escribir una frase y escucharla con una voz ge
 esa toma. Compará distintas entonaciones y descargá el resultado en WAV.
 
 [**Descargar el código**](https://github.com/EmmanuelOrtiz87/GV-Voice-Studio/archive/refs/heads/main.zip)
-· [Instalación](#instalación) · [Primeros pasos](#primeros-pasos) · [Guía de uso](docs/uso.md) ·
-[Ayuda](#ayuda)
+· [Instalación](#instalación) · [Primeros pasos](#primeros-pasos) ·
+[Recorrido visual](#recorrido-visual) · [Guía de uso](docs/uso.md) · [Ayuda](#ayuda)
 
 **Windows x64** · Grabación en el navegador · Clonación local opcional con Qwen
 
@@ -77,7 +77,7 @@ modelo. Escuchá las pausas y cómo terminan las preguntas. El parecido y el ace
 
 ## Recorrido visual
 
-![Panel de muestras con la guía de lectura y el control del tamaño del texto](apps/voice-studio/tests/screenshots/desktop-dark-1440.png)
+![Panel de muestras con la guía de lectura y el control del tamaño del texto](docs/screenshots/desktop-studio.png)
 
 ## Ayuda
 
