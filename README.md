@@ -42,9 +42,10 @@ npm start
 ```
 
 La preparación descarga el motor de voz local y crea un entorno aislado. Reservá varios GB de disco
-y mantené la conexión durante las descargas. En **Clonar**, elegí **Voicebox → Qwen** y descargá
-**0.6B** para la primera prueba. Podés probar **1.7B** después con la misma frase. Para transcribir
-automáticamente también necesitás Whisper Base. Si preferís, escribí la transcripción a mano.
+y mantené la conexión durante las descargas. En **Clonar**, elegí **Qwen** en el motor local y
+descargá **0.6B** para la primera prueba. Podés probar **1.7B** después con la misma frase. Para
+transcribir automáticamente también necesitás Whisper Base. Si preferís, escribí la transcripción a
+mano.
 
 ## Primeros pasos
 

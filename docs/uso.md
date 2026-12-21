@@ -23,8 +23,8 @@ repetí la toma.
    Qwen o XTTS**, revisá el nombre y pulsá **Crear** para guardarlo. Registrá la autorización y
    elegí **Probar con Qwen** para empezar con 0.6B. Podés cambiar de modelo en **Clonar** sin volver
    a grabar.
-3. En **Clonar**, elegí Voicebox y Qwen. Si el modelo falta, usá **Descargar modelo**. Para una
-   prueba breve empezá por 0.6B.
+3. En **Clonar**, elegí Qwen en el motor local. Si el modelo falta, usá **Descargar modelo**. Para
+   una prueba breve empezá por 0.6B.
 4. Con más de 30 segundos de audio, compará **Inicio de la toma** y **Habla continua**. Escuchá el
    recorte. Escribí lo que dice o usá **Transcribir localmente** y corregí cada palabra antes de
    guardar. Los textos son independientes.
