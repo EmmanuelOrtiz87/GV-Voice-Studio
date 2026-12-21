@@ -5,6 +5,10 @@
 Grabá una voz con permiso, editá la toma y generá una frase en español. Podés escuchar la referencia
 y comparar el resultado antes de descargar el WAV.
 
+En español podés elegir **Conversación rioplatense** para grabar con voseo y preguntas. En tomas de
+más de 30 segundos, **Entonación y pausas** busca un tramo con variaciones de tono. Escuchalo antes
+de decidir qué referencia usar.
+
 ## Primer inicio
 
 Usá Windows x64, Node.js 24 y npm. Desde esta carpeta ejecutá:

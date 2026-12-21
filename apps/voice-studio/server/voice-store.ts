@@ -39,6 +39,7 @@ export interface VoiceSampleMeta {
   refText?: string;
   clipText?: string;
   naturalText?: string;
+  expressiveText?: string;
   /** Id del owner (user/team del stack). BACKLOG: vincular con auth. */
   ownerId: string;
   createdAt: string;
@@ -169,6 +170,7 @@ export async function updateSampleAudioMeta(
     ...current,
     clipText: undefined,
     naturalText: undefined,
+    expressiveText: undefined,
     ...(patch.durationMs !== undefined ? { durationMs: patch.durationMs } : {}),
     ...(patch.sizeBytes !== undefined ? { sizeBytes: patch.sizeBytes } : {}),
   };
@@ -189,7 +191,12 @@ export async function updateSampleAudioMeta(
 /** No permite cambiar el motor ni sustituir el audio. */
 export async function updateSampleMeta(
   id: string,
-  patch: Partial<Pick<VoiceSampleMeta, 'label' | 'lang' | 'refText' | 'clipText' | 'naturalText'>>,
+  patch: Partial<
+    Pick<
+      VoiceSampleMeta,
+      'label' | 'lang' | 'refText' | 'clipText' | 'naturalText' | 'expressiveText'
+    >
+  >,
 ): Promise<VoiceSampleMeta | null> {
   const index = await readIndex();
   const idx = index.findIndex((s) => s.id === id);
@@ -200,6 +207,7 @@ export async function updateSampleMeta(
     ...(patch.label !== undefined ? { label: patch.label.trim() } : {}),
     ...(patch.lang !== undefined ? { lang: patch.lang } : {}),
     ...(patch.refText !== undefined ? { refText: patch.refText } : {}),
+    ...(patch.expressiveText !== undefined ? { expressiveText: patch.expressiveText } : {}),
     ...(patch.naturalText !== undefined ? { naturalText: patch.naturalText } : {}),
     ...(patch.clipText !== undefined ? { clipText: patch.clipText } : {}),
   };

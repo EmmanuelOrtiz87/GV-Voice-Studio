@@ -22,6 +22,22 @@ function recording(seconds: number) {
 }
 
 describe('Voicebox reference length', () => {
+  it('prefers pitch movement with pauses and preserves the exact spoken frames', () => {
+    const wav = recording(50);
+    wav.fill(0, 44);
+    let phase = 0;
+    for (let i = 0; i < 50 * 16000; i++) {
+      const time = i / 16000;
+      if (time % 3 < 0.45 || (time >= 20 && time < 25)) continue;
+      phase += (2 * Math.PI * (time < 25 ? 130 : 160 + 50 * Math.sin(5 * time))) / 16000;
+      wav.writeInt16LE(Math.round(6000 * Math.sin(phase)), 44 + i * 2);
+    }
+    const original = Buffer.from(wav);
+    const { bytes } = voiceReference(wav, 'expressive');
+    expect(wav.indexOf(bytes.subarray(44))).toBeGreaterThan(22 * 32000);
+    expect(wav.equals(original)).toBe(true);
+    expect(() => voiceReference(recording(36), 'expressive')).toThrow(/pausas/);
+  });
   it('finds continuous speech beyond a clipped intro without editing the input', () => {
     const wav = recording(60);
     wav.fill(0xff, 44, 44 + 32000 * 22);

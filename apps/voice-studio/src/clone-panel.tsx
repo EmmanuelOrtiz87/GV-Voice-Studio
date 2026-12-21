@@ -25,6 +25,7 @@ interface SampleMeta extends SampleConsent {
   refText?: string | null;
   clipText?: string | null;
   naturalText?: string | null;
+  expressiveText?: string | null;
   durationMs?: number | null;
 }
 
@@ -103,10 +104,11 @@ export default function ClonePanel({ selectedSampleId, sampleRevision, selection
     engines.voicebox && models?.some((m) => m.model_name.startsWith('qwen-tts-') && m.downloaded && !m.downloading);
   const mode = manualMode ?? (fallback ? 'voicebox' : 'sample-engine');
   const shortened = (selectedSample?.durationMs ?? 0) > 30_000;
-  const [naturalId, setNaturalId] = useState('');
-  const natural = shortened && naturalId === sampleId;
-  const savedReference = natural ? selectedSample?.naturalText : shortened ? selectedSample?.clipText : selectedSample?.refText;
-  useEffect(() => { setReferenceText(savedReference ?? ''); }, [selectedSample?.id, savedReference, natural]);
+  const [choice, setChoice] = useState({ id: '', mode: 'first' });
+  const reference = shortened && choice.id === sampleId ? choice.mode : 'first';
+  const field = reference === 'expressive' ? 'expressiveText' : reference === 'natural' ? 'naturalText' : shortened ? 'clipText' : 'refText';
+  const savedReference = selectedSample?.[field];
+  useEffect(() => { setReferenceText(savedReference ?? ''); }, [selectedSample?.id, savedReference, field]);
   useEffect(() => {
     if (!selectedSampleId) return;
     setSampleId(selectedSampleId);
@@ -229,7 +231,7 @@ export default function ClonePanel({ selectedSampleId, sampleRevision, selection
           mode,
           ...(sampleId && !(mode === 'voicebox' && presetVoice) ? { sampleId } : {}),
           text,
-          ...(natural && mode === 'voicebox' && !presetVoice ? { reference: 'natural' } : {}),
+          ...(reference !== 'first' && mode === 'voicebox' && !presetVoice ? { reference } : {}),
           ...(lang ? { lang } : {}),
           ...(mode === 'voicebox' && presetVoice ? { presetVoice } : {}),
           ...(mode === 'voicebox' ? { voiceboxEngine: vbEngine } : {}),
@@ -254,10 +256,10 @@ export default function ClonePanel({ selectedSampleId, sampleRevision, selection
     setReferenceBusy(true);
     setError(null);
     try {
-      const response = await fetch(`${API}/api/voice-studio/samples/${sampleId}${transcribe ? (natural ? '/transcribe?reference=natural' : '/transcribe') : ''}`, {
+      const response = await fetch(`${API}/api/voice-studio/samples/${sampleId}${transcribe ? (reference === 'first' ? '/transcribe' : '/transcribe?reference=' + reference) : ''}`, {
         method: transcribe ? 'POST' : 'PATCH',
         headers: { 'content-type': 'application/json' },
-        ...(!transcribe ? { body: JSON.stringify({ [natural ? 'naturalText' : shortened ? 'clipText' : 'refText']: referenceText.trim() }) } : {}),
+        ...(!transcribe ? { body: JSON.stringify({ [field]: referenceText.trim() }) } : {}),
       });
       const data = await response.json() as { error?: string; text?: string };
       if (!response.ok) throw new Error(data.error ?? `HTTP ${response.status}`);
@@ -381,16 +383,17 @@ export default function ClonePanel({ selectedSampleId, sampleRevision, selection
       {mode === 'voicebox' && sampleId && !presetVoice && !presetOnly && <div className="vs-field">
         {shortened && <>
           <label htmlFor="vs-reference-mode">{t.referenceMode}</label>
-          <select id="vs-reference-mode" disabled={busy || referenceBusy} value={natural ? 'natural' : 'first'} onChange={e=>setNaturalId(e.target.value === 'natural' ? sampleId : '')}>
+          <select id="vs-reference-mode" disabled={busy || referenceBusy} value={reference} onChange={e=>setChoice({id:sampleId,mode:e.target.value})}>
             <option value="first">{t.firstClip}</option>
             <option value="natural">{t.naturalClip}</option>
+            <option value="expressive">{t.expressiveClip}</option>
           </select>
         </>}
         <label htmlFor="vs-reference-text">{t.sampleRefText}</label>
         <textarea id="vs-reference-text" value={referenceText} onChange={(e) => setReferenceText(e.target.value)} rows={3} disabled={busy || referenceBusy} />
-        {shortened && <small>{natural ? t.naturalHelp : t.clipHelp}</small>}
+        {shortened && <small>{reference === 'expressive' ? t.expressiveHelp : reference === 'natural' ? t.naturalHelp : t.clipHelp}</small>}
         {shortened && !needsConsent && <audio controls preload="none" style={{width:'100%'}} aria-label={t.referenceMode}
-          src={API + '/api/voice-studio/samples/' + sampleId + '/reference?reference=' + (natural ? 'natural' : 'first') + '&v=' + sampleRevision} />}
+          src={API + '/api/voice-studio/samples/' + sampleId + '/reference?reference=' + reference + '&v=' + sampleRevision} />}
         <small>{t.referenceHelp}</small>
         {referenceMissing && <small role="status">{referenceText.trim() ? t.saveBeforeClone : t.transcribeBeforeClone}</small>}
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>

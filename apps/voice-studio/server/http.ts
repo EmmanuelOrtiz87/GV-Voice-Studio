@@ -64,7 +64,7 @@ import {
 } from './audio-editor.js';
 import { updateSampleAudioMeta } from './voice-store.js';
 import { estimateWavDurationMs } from '@gentle-vanguard/gv-shorts-core';
-import { voiceReference } from './reference.js';
+import { referenceMode, voiceReference } from './reference.js';
 
 const ALLOWED_ENGINES = ['coqui-xtts', 'openvoice-v2', 'f5-tts'] as const;
 type AllowedEngine = (typeof ALLOWED_ENGINES)[number];
@@ -164,6 +164,7 @@ function sampleToJson(meta: VoiceSampleMeta): Record<string, unknown> {
     lang: meta.lang,
     engine: meta.engine,
     refText: meta.refText ?? null,
+    expressiveText: meta.expressiveText ?? null,
     naturalText: meta.naturalText ?? null,
     clipText: meta.clipText ?? null,
     ownerId: meta.ownerId,
@@ -262,7 +263,7 @@ export function createVoiceStudioHandler() {
       const meta = await getSample(preview[1]!);
       if (!meta) { json(res, 404, { error: 'sample no encontrado' }); return true; }
       if (consentOf(meta).status !== 'active') { json(res, 403, { error: 'Falta autorización' }); return true; }
-      const { bytes } = voiceReference(await fs.readFile(meta.refPath), url.searchParams.get('reference') === 'natural');
+      const { bytes } = voiceReference(await fs.readFile(meta.refPath), referenceMode(url.searchParams.get('reference')));
       res.writeHead(200, { 'content-type': 'audio/wav', 'content-length': bytes.length });
       res.end(bytes);
       return true;
@@ -275,7 +276,7 @@ export function createVoiceStudioHandler() {
       try {
         const send = authorizedFetch(meta);
         const form = new FormData();
-        const { bytes } = voiceReference(await fs.readFile(meta.refPath), url.searchParams.get('reference') === 'natural');
+        const { bytes } = voiceReference(await fs.readFile(meta.refPath), referenceMode(url.searchParams.get('reference')));
         form.append('file', new Blob([bytes as BlobPart], { type: 'audio/wav' }), 'ref.wav');
         form.append('language', meta.lang);
         form.append('model', 'base');
@@ -415,6 +416,7 @@ export function createVoiceStudioHandler() {
         ...(typeof body.label === 'string' ? { label: body.label } : {}),
         ...(typeof body.lang === 'string' ? { lang: body.lang } : {}),
         ...(typeof body.refText === 'string' ? { refText: body.refText } : {}),
+        ...(typeof body.expressiveText === 'string' ? { expressiveText: body.expressiveText } : {}),
         ...(typeof body.naturalText === 'string' ? { naturalText: body.naturalText } : {}),
         ...(typeof body.clipText === 'string' ? { clipText: body.clipText } : {}),
       });
@@ -597,7 +599,7 @@ export function createVoiceStudioHandler() {
           }
           let voice = presetVoice ?? '';
           if (!voice && meta) {
-            const bridged = await bridgeSampleToVoicebox(meta, { natural: body.reference === 'natural', fetchImpl, readFile: (fp) => fs.readFile(fp) });
+            const bridged = await bridgeSampleToVoicebox(meta, { natural: referenceMode(body.reference), fetchImpl, readFile: (fp) => fs.readFile(fp) });
             voice = bridged.profileName;
           }
           const { wavBytes } = await voiceboxGenerate({

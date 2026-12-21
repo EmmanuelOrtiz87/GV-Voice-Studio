@@ -1,5 +1,15 @@
 # Cómo preparar una voz
 
+Para una prueba rioplatense, abrí **Muestras → Texto para grabar → Conversación rioplatense**. Grabá
+entre 45 y 60 segundos como si mandaras un audio a alguien conocido. Podés improvisar.
+
+En **Clonar → Fragmento de referencia**, probá **Entonación y pausas** si la toma supera los 30
+segundos. Busca un tramo de 12 a 20 segundos con cambios de tono y pausas entre frases. Si no
+encuentra uno, elegí **Habla continua**. Cada opción conserva su propia transcripción. Escuchá el
+recorte y respetá las palabras que dijiste, los signos de pregunta y las tildes de «andás» o
+«querés». Probá la misma frase con cada referencia. La selección conserva el audio original y no
+garantiza que el modelo reproduzca el acento.
+
 1. En **Muestras**, elegí español y grabá en un lugar tranquilo, sin música. Mantené una distancia
    constante y hablá con el ritmo que querés reproducir.
 2. Escuchá la toma y registrá la autorización del titular. Podés revocarla.

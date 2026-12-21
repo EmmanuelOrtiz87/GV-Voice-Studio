@@ -1,7 +1,13 @@
+import { pitchHz } from './melody.js';
+
+export function referenceMode(value: unknown) {
+  return value === 'expressive' ? 'expressive' : value === 'natural';
+}
+
 /** Voicebox accepts at most 30 seconds. Use the same PCM frames for ASR and synthesis. */
 export function voiceReference(
   input: Uint8Array,
-  natural = false,
+  natural: boolean | 'expressive' = false,
 ): { bytes: Uint8Array; shortened: boolean } {
   const wav = Buffer.from(input.buffer, input.byteOffset, input.byteLength);
   const original = { bytes: input, shortened: false };
@@ -43,25 +49,53 @@ export function voiceReference(
         if (!loud || loud < 64)
           throw Error('La toma tiene muy poca señal. Grabá más cerca del micrófono.');
         const floor = Math.max(32, loud * 0.08);
+        const expressive = natural === 'expressive';
+        const pitch = expressive
+          ? power.map((level, i) =>
+              level > floor && !clipped[i] ? pitchHz(wav, start + i * step, step, frame, rate) : 0,
+            )
+          : [];
         let best = -Infinity,
           first = 0,
           last = 0;
         for (let a = 0; a + 240 <= power.length; a++) {
           if (a && power[a]! > floor) continue;
+          let motion = 0,
+            voiced = 0,
+            pauses = 0;
           let speech = 0,
             pause = 0,
             distortion = 0,
             gap = 0;
           for (let b = a; b < Math.min(a + 400, power.length); b++) {
             if (power[b]! > floor) {
+              if (expressive) {
+                if (speech && pause >= 4 && pause <= 16) pauses++;
+                const current = pitch[b]!;
+                if (current) {
+                  voiced++;
+                  const previous = b > a ? pitch[b - 1] : 0;
+                  if (previous) {
+                    const change = Math.abs(12 * Math.log2(current / previous));
+                    if (change > 0.35 && change < 4) motion += Math.min(change, 2);
+                  }
+                }
+              }
               speech++;
               pause = 0;
             } else gap = Math.max(gap, ++pause);
             distortion += clipped[b]!;
             const n = b - a + 1;
             if (n < 240) continue;
+            if (
+              expressive &&
+              (voiced < n * 0.22 || pause < 2 || !pauses || (a && power[a - 1]! > floor))
+            )
+              continue;
+            const contour = expressive ? (3 * motion) / n + 0.05 * Math.min(pauses, 4) : 0;
             const score =
-              -Math.abs(speech / n - 0.78) -
+              contour -
+              Math.abs(speech / n - 0.78) -
               distortion * 0.2 -
               Math.max(0, gap - 12) / 20 -
               (power[a]! + power[b]!) / loud -
@@ -73,6 +107,8 @@ export function voiceReference(
             }
           }
         }
+        if (!last && expressive)
+          throw Error('Probá Habla continua o grabá una conversación con pausas entre frases.');
         if (!last) throw Error('Falta habla continua para preparar la referencia.');
         const bytes = Buffer.concat([
           wav.subarray(0, start),

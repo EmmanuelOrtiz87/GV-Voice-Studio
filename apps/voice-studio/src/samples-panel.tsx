@@ -9,7 +9,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Mic, Trash2, Upload, Plus, Square, AudioLines, BookOpenCheck, Scissors, Volume2, Undo2 } from 'lucide-react';
 import { useT } from './i18n';
 import { useVoiceRecorder } from './recorder';
-import { captureLimit, clock, readings } from './reading';
+import { captureLimit, clock, readings, rioplatense } from './reading';
 
 import { API } from './api-base';
 import { validSampleList } from './sample-list';
@@ -46,7 +46,8 @@ async function apiGet<T>(path: string): Promise<T> {
 export default function SamplesPanel({ onCloneSample, onSamplesChanged }: { onCloneSample: (id: string, qwen?: boolean) => void; onSamplesChanged: () => void }): import('react').ReactElement {
   const { t, locale } = useT();
   const [readingSize, setReadingSize] = useState(21);
-  const passage = readings[locale];
+  const [conversation, setConversation] = useState(false);
+  const passage = locale === 'es' && conversation ? { ...readings.es, ...rioplatense } : readings[locale];
   const [samples, setSamples] = useState<SampleMeta[]>([]);
   const [listState, setListState] = useState<'loading' | 'ready' | 'samplesFailed' | 'samplesInvalid'>('loading');
   const [healthFailed, setHealthFailed] = useState(false);
@@ -271,6 +272,13 @@ export default function SamplesPanel({ onCloneSample, onSamplesChanged }: { onCl
         )}
         {showGuide && (
           <div className="vs-guide-text">
+            {locale === 'es' && <div className="vs-field">
+              <label htmlFor="vs-reading-style">Texto para grabar</label>
+              <select id="vs-reading-style" value={conversation ? 'chat' : 'story'} onChange={e=>setConversation(e.target.value === 'chat')}>
+                <option value="story">Relato</option>
+                <option value="chat">Conversación rioplatense</option>
+              </select>
+            </div>}
             <div className="vs-reading-head">
               <strong>{passage.title}</strong>
               <label>{passage.size}
@@ -279,7 +287,7 @@ export default function SamplesPanel({ onCloneSample, onSamplesChanged }: { onCl
                 <output>{readingSize} px</output>
               </label>
             </div>
-            <div className="vs-reading" tabIndex={0} role="region" aria-label={passage.title}
+            <div key={passage.title} className="vs-reading" tabIndex={0} role="region" aria-label={passage.title}
               style={{ fontSize: readingSize }}>
               {passage.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>

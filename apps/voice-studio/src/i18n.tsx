@@ -12,6 +12,8 @@ const STRINGS = {
   es: {
     referenceMode: 'Fragmento de referencia',
     firstClip: 'Inicio de la toma',
+    expressiveClip: 'Entonación y pausas',
+    expressiveHelp: 'Busca cambios de tono y pausas entre frases. Escuchá el fragmento y revisá la transcripción, incluidos los signos de pregunta y las tildes del voseo.',
     naturalClip: 'Habla continua · buscar en toda la toma',
     naturalHelp: 'Buscamos de 12 a 20 segundos con pausas breves y poca saturación. Transcribí el fragmento y revisá las palabras antes de guardarlo. El audio original se conserva.',
     clipHelp: 'La grabación supera los 30 segundos. Para clonar usamos los primeros 12 a 20 segundos, hasta una pausa. Transcribí solo ese fragmento. Conservamos el original completo.',
@@ -122,6 +124,8 @@ const STRINGS = {
   en: {
     referenceMode: 'Reference clip',
     firstClip: 'Start of recording',
+    expressiveClip: 'Intonation and pauses',
+    expressiveHelp: 'Looks for pitch changes and pauses between phrases. Listen and check the transcript, including punctuation and accents.',
     naturalClip: 'Continuous speech · search entire recording',
     naturalHelp: 'We look for 12–20 seconds with short pauses and little clipping. Transcribe and review the words before saving. The original is preserved.',
     clipHelp: 'This recording exceeds 30 seconds. Cloning uses the first 12 to 20 seconds up to a quiet point. Transcribe only that clip. The original stays intact.',
@@ -232,6 +236,8 @@ const STRINGS = {
   pt: {
     referenceMode: 'Trecho de referência',
     firstClip: 'Início da gravação',
+    expressiveClip: 'Entonação e pausas',
+    expressiveHelp: 'Busca variações de tom e pausas entre frases. Ouça o trecho e confira a transcrição, inclusive a pontuação e os acentos.',
     naturalClip: 'Fala contínua · pesquisar em toda a gravação',
     naturalHelp: 'Buscamos de 12 a 20 segundos com pausas curtas e pouca distorção. Transcreva e revise as palavras antes de salvar. O áudio original é preservado.',
     clipHelp: 'A gravação passa de 30 segundos. Para clonar usamos os primeiros 12 a 20 segundos, até uma pausa. Transcreva apenas o trecho. O original fica intacto.',

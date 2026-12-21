@@ -7,6 +7,17 @@ export function clock(seconds: number): string {
 }
 
 // A reading aid only. The saved transcript must match the actual take.
+export const rioplatense = {
+  title: 'Una charla entre amigos',
+  help: 'Hablá como cuando mandás un audio. Hacé las pausas que te salgan y cambiá las palabras que no usarías. Si improvisás, transcribí lo que realmente dijiste.',
+  paragraphs: [
+    'Che, ¿cómo andás? Recién salgo de casa. ¿Vos ya llegaste o venís en camino? Mirá que al final cambiamos de lugar. ¿Te acordás del café que está a la vuelta de la plaza? Bueno, nos vemos ahí.',
+    'No sabés lo que me pasó ayer. Salí con el paraguas porque se venía una tormenta bárbara. ¿Y sabés qué? Ni una gota. Eso sí, en cuanto lo dejé en casa, se largó a llover.',
+    'Si querés, mañana pasá un rato y te muestro cómo quedó. A mí me gusta, pero hay algo que todavía no me termina de cerrar. ¿Vos qué decís? ¿Lo dejamos así o le damos otra vuelta?',
+    'Bueno, dale. Avisame cuando estés cerca y bajo a abrirte. No te apures, que hay tiempo. Ah, y si pasás por la panadería, ¿me traés un par de medialunas? Yo preparo el mate.',
+  ],
+};
+
 export const readings = {
   es: {
     title: 'Una mañana en la estación',

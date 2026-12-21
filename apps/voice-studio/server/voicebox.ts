@@ -90,11 +90,11 @@ async function listProfiles(fetchImpl: typeof fetch): Promise<VoiceboxProfile[]>
  */
 export async function bridgeSampleToVoicebox(
   meta: VoiceSampleMeta,
-  opts: { natural?: boolean; readFile: (p: string) => Promise<Uint8Array>; defaultEngine?: string; fetchImpl?: typeof fetch },
+  opts: { natural?: boolean | 'expressive'; readFile: (p: string) => Promise<Uint8Array>; defaultEngine?: string; fetchImpl?: typeof fetch },
 ): Promise<{ profileId: string; profileName: string }> {
   const fetchImpl = opts.fetchImpl ?? fetch;
   const { bytes: refBytes, shortened } = voiceReference(await opts.readFile(meta.refPath), opts.natural);
-  const referenceText = (shortened ? (opts.natural ? meta.naturalText : meta.clipText) : meta.refText)?.trim();
+  const referenceText = (shortened ? (opts.natural === 'expressive' ? meta.expressiveText : opts.natural ? meta.naturalText : meta.clipText) : meta.refText)?.trim();
   if (!referenceText) throw new Error('Voicebox requiere la transcripción real de la referencia (refText). Completala en Clonar; el nombre de la voz no es una transcripción.');
   // Normalization/restoration can change a sample's WAV without changing its ID.
   // Keep old profiles intact, but never clone their stale reference afterwards.
