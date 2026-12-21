@@ -1,0 +1,302 @@
+/* apps/voice-studio/src/styles.css
+ * Voice Studio styles — hereda tokens del design-system GV.
+ * Sin dependencias nuevas; solo variables CSS ya existentes en otros panels.
+ */
+:root {
+  --vs-bg: var(--gv-bg);
+  --vs-bg-elev: var(--gv-surface);
+  --vs-border: var(--gv-border);
+  --vs-text: var(--gv-text);
+  --vs-muted: var(--gv-text-secondary);
+  --vs-accent: var(--gv-cyan);
+  --vs-accent-2: var(--gv-purple);
+  --vs-green: var(--gv-green);
+  --vs-amber: var(--gv-amber);
+  --vs-red: var(--gv-red);
+}
+
+/* Estados en tema claro: los tokens canónicos son para fondo oscuro; en claro
+   se oscurecen para pasar contraste AA (axe color-contrast). */
+[data-theme='light'] {
+  --vs-accent: var(--gv-accent-text);
+  --vs-green: #116634;
+  --vs-amber: #a16207;
+  --vs-red: #b91c1c;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--vs-bg);
+  color: var(--vs-text);
+}
+h1, h2, h3 { font-family: var(--gv-font-display); font-weight: 700; }
+
+.vs-app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.vs-panel {
+  background: var(--vs-bg-elev);
+  border: 1px solid var(--vs-border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.vs-empty {
+  text-align: center;
+  padding: 48px 16px;
+  color: var(--vs-muted);
+}
+
+.vs-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.vs-card {
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--vs-border);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vs-card-label {
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  font-size: 16px;
+}
+.vs-card-meta {
+  font-size: 12px;
+  color: var(--vs-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vs-card-engine {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: rgba(6, 182, 212, 0.2);
+  color: var(--vs-accent);
+}
+.vs-card-actions {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--vs-border);
+  background: var(--vs-bg);
+  color: var(--vs-text);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+.vs-btn:hover:not(:disabled) {
+  border-color: var(--vs-accent);
+}
+.vs-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.vs-btn-primary {
+  background: var(--gv-gradient);
+  border-color: transparent;
+  color: white;
+}
+
+button, input, select, textarea { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--gv-cyan); outline-offset: 3px; }
+.vs-tab, .vs-btn { min-height: 44px; }
+.vs-list { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
+@media (max-width: 640px) {
+  .vs-app { padding: 16px; }
+  .vs-header { flex-wrap: wrap; }
+  .vs-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .vs-panel { padding: 16px; min-width: 0; }
+  .vs-card-actions { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; } }
+.vs-btn-danger {
+  color: var(--vs-red);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+.vs-btn-danger:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: var(--vs-red);
+}
+
+.vs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.vs-field label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vs-muted);
+}
+.vs-field input,
+.vs-field select,
+.vs-field textarea {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--vs-border);
+  background: var(--vs-bg);
+  color: var(--vs-text);
+  font-size: 14px;
+  font-family: inherit;
+}
+.vs-field textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.vs-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.vs-status {
+  font-size: 13px;
+  color: var(--vs-muted);
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  margin-bottom: 16px;
+}
+.vs-status.ok {
+  color: var(--vs-green);
+  background: rgba(16, 185, 129, 0.1);
+}
+.vs-status.error {
+  color: var(--vs-red);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.vs-audio-player {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.vs-history-item { display: grid; grid-template-columns: minmax(200px, 280px) minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.vs-history-item audio { width: 100%; min-width: 0; }
+.vs-history-text { min-width: 0; overflow-wrap: anywhere; }
+.vs-history-provider { color: var(--vs-muted); overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .vs-history-item { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 0 !important; }
+}
+
+.vs-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 11px;
+  color: var(--vs-muted);
+  margin-right: 4px;
+}
+.vs-pill.on {
+  color: var(--vs-green);
+  background: rgba(16, 185, 129, 0.15);
+}
+@media (max-width: 640px) { .vs-form-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── Guía de muestra ── */
+.vs-guide { border: 1px solid var(--vs-border); border-radius: var(--gv-radius-lg); background: var(--gv-surface); margin-bottom: 16px; overflow: hidden; }
+.vs-guide-head { display: flex; align-items: center; gap: 8px; width: 100%; padding: 14px 18px; background: none; border: 0; color: var(--vs-text); font: 600 14px/1.4 var(--gv-font-body); cursor: pointer; text-align: left; }
+.vs-guide-head:hover { color: var(--vs-accent); }
+.vs-guide-toggle { margin-left: auto; font-size: 18px; color: var(--vs-muted); }
+.vs-guide-steps { margin: 0; padding: 4px 18px 12px 42px; color: var(--vs-muted); font-size: 13px; line-height: 1.7; }
+.vs-guide-steps li + li { margin-top: 6px; }
+.vs-guide-text { margin: 0 18px 16px; padding: 14px 16px; border-left: 3px solid var(--vs-accent); background: color-mix(in srgb, var(--vs-accent) 7%, transparent); border-radius: var(--gv-radius-sm); }
+.vs-guide-text strong { font-size: 12.5px; color: var(--vs-accent); }
+.vs-reading-head, .vs-reading-head label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.vs-reading-head { justify-content: space-between; padding-bottom: 12px; }
+.vs-reading-head strong { font-size: 16px; color: var(--vs-text); }
+.vs-reading-head label { color: var(--vs-muted); font-size: 13px; }
+.vs-reading-head input[type=range] { width: 106px; padding: 0; accent-color: var(--vs-accent); }
+.vs-reading { max-height: min(43dvh, 24rem); overflow-y: auto; scrollbar-gutter: stable; padding: 0 12px 0 3px; }
+.vs-reading:focus-visible { outline: 2px solid var(--vs-accent); outline-offset: 3px; }
+.vs-reading p { margin: 0 auto 1em; max-width: 60ch; line-height: 1.6; color: var(--vs-text); overflow-wrap: anywhere; }
+.vs-rec-result a { color: var(--vs-accent); text-underline-offset: 3px; }
+.vs-rec-result audio { max-width: 100%; }
+@media (max-width: 560px) {
+  .vs-guide-text { margin: 0 6px 6px; padding: 12px; }
+  .vs-reading-head input[type=range] { width: 84px; }
+  .vs-recorder-main .vs-rec-meter { order: 3; flex-basis: 100%; }
+  .vs-recorder-main .vs-rec-btn { min-width: 0; }
+}
+
+/* ── Grabador nativo ── */
+.vs-recorder { border: 1px solid var(--vs-border); border-radius: var(--gv-radius-lg); background: var(--gv-surface); padding: 18px; margin-bottom: 16px; }
+.vs-recorder-main { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.vs-rec-btn { min-width: 170px; justify-content: center; }
+.vs-rec-stop { background: color-mix(in srgb, var(--vs-red) 18%, transparent); border: 1px solid var(--vs-red); color: var(--vs-red); }
+.vs-rec-meter { flex: 1; min-width: 120px; height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--vs-muted) 18%, transparent); overflow: hidden; }
+.vs-rec-meter-fill { height: 100%; border-radius: 999px; background: var(--gv-gradient); transition: width 90ms linear; }
+.vs-rec-time { font-family: var(--gv-font-mono); font-size: 13px; color: var(--vs-muted); min-width: 84px; }
+.vs-rec-error { margin-top: 10px; font-size: 12.5px; color: var(--vs-red); }
+.vs-rec-result { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--vs-border); flex-wrap: wrap; color: var(--vs-accent); }
+.vs-req { color: var(--vs-accent); }
+.vs-hint { color: var(--vs-muted); font-weight: 400; }
+
+/* ── Panel de engines con explicación ── */
+.vs-engines { border: 1px solid var(--vs-border); border-radius: var(--gv-radius-lg); background: var(--gv-surface); padding: 14px 18px; margin-bottom: 16px; }
+.vs-engines-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.vs-engines-note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--vs-amber); }
+
+/* ── Layout sobre shell canon (patrón content-cms) ── */
+.vs-main { max-width: 1100px; width: 100%; margin: 0 auto; padding: 28px 24px 48px; }
+.vs-main h1 { margin: 0; font-family: var(--gv-font-display); font-size: 26px; }
+.vs-subtitle { margin: 6px 0 28px; color: var(--vs-muted); font-size: 14px; }
+.vs-controls { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.gv-shell-context { color: var(--vs-muted); }
+.gv-shell-context small { font-size: 12px; }
+/* tabs de sección ahora usan gv-view-tabs del shell: solo iconos alineados */
+.gv-view-tabs button { display: inline-flex; align-items: center; gap: 6px; }
+
+/* ── Firmas visuales de Academy (referencia predilecta, doble-check owner) ── */
+.app-shell.gv-app-shell { position: relative; }
+.app-shell.gv-app-shell::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(color-mix(in srgb, var(--gv-cyan) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--gv-cyan) 5%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, black 30%, transparent 78%);
+}
+.vs-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--gv-font-mono); font-size: 11px; letter-spacing: 0.14em;
+  color: var(--gv-accent-text); padding: 7px 16px;
+  border: 1px solid color-mix(in srgb, var(--gv-cyan) 30%, transparent);
+  border-radius: 999px; background: color-mix(in srgb, var(--gv-cyan) 7%, transparent);
+}
+.vs-main h1 {
+  font-size: clamp(38px, 5vw, 54px); letter-spacing: -1px; margin: 18px 0 8px;
+  font-family: var(--gv-font-display); text-transform: uppercase;
+}
+.vs-title-accent { color: transparent; background: var(--gv-gradient); background-clip: text; -webkit-background-clip: text; }
+.vs-subtitle { margin: 10px 0 32px; color: var(--vs-muted); font-size: 16.5px; max-width: 640px; line-height: 1.6; }
+.gv-footer { font-size: 11.5px; color: var(--vs-muted); }

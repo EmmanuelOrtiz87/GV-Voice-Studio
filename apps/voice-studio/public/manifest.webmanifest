@@ -1,0 +1,13 @@
+{
+  "name": "Voice Studio — GentleVanguard",
+  "short_name": "Voice Studio",
+  "description": "Muestras de voz y síntesis con autorización.",
+  "lang": "es",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0B1020",
+  "theme_color": "#0B1020",
+  "icons": [{"src": "gv-icon-transparent.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]
+}

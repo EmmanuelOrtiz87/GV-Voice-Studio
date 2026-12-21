@@ -1,0 +1,13 @@
+.env*
+.runtime/
+.session/
+node_modules/
+dist/
+*.log
+*.db*
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.pt
+*.safetensors

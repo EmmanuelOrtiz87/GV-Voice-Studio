@@ -1,0 +1,28 @@
+/* Native picker. The select retains focus, keyboard behavior and OS accessibility. */
+.gv-topbar .gv-native-language.gv-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  color: var(--gv-text-secondary);
+  font: 600 13px/1 var(--gv-font-body);
+}
+.gv-topbar .gv-native-language.gv-icon-btn select {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.gv-topbar .gv-native-language:focus-within {
+  outline: 2px solid var(--gv-accent-text);
+  outline-offset: 2px;
+}
