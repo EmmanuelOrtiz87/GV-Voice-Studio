@@ -51,10 +51,12 @@ Base. Si preferís, escribí la transcripción a mano.
 
 1. En **Muestras**, elegí **Texto para grabar → Conversación rioplatense** o **Relato**. Pulsá
    **Grabar mi voz** y hablá a tu ritmo durante 45 a 60 segundos.
-2. Escuchá la toma. Si te gusta, elegí **Usar esta grabación**, dale un nombre y guardala. Registrá
-   la autorización del titular de la voz antes de clonar.
-3. Pulsá **Probar con Qwen**. Escuchá el fragmento que servirá de referencia. Revisá la
-   transcripción palabra por palabra y guardala.
+2. **Usar esta grabación** adjunta el audio al formulario. En **Tipo de referencia**, dejá **WAV ·
+   Qwen o XTTS**, revisá el nombre y pulsá **Crear** para guardarlo. Registrá la autorización y
+   elegí **Probar con Qwen** para empezar con 0.6B. Podés cambiar de modelo en **Clonar** sin volver
+   a grabar.
+3. Escuchá el fragmento que servirá de referencia. Revisá la transcripción palabra por palabra y
+   guardala.
 4. Escribí una frase breve, por ejemplo «¿Cómo andás? Si querés, mañana lo vemos con más calma».
    Generá el audio, escuchalo y descargá el WAV desde el historial.
 

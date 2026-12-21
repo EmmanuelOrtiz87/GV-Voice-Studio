@@ -53,7 +53,7 @@ function audioBufferToWav(buffer: AudioBuffer): Blob {
 
 export function useVoiceRecorder(maxSeconds = captureLimit): {
   state: RecorderState;
-  start: () => Promise<void>;
+  start: (unprocessed?: boolean) => Promise<void>;
   stop: () => void;
   result: { file: File; url: string } | null;
   reset: () => void;
@@ -87,11 +87,13 @@ export function useVoiceRecorder(maxSeconds = captureLimit): {
     if (result) URL.revokeObjectURL(result.url);
   }, [result]);
 
-  const start = useCallback(async (): Promise<void> => {
+  const start = useCallback(async (unprocessed = false): Promise<void> => {
     try {
       setResult(null);
       const stream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true },
+        audio: unprocessed
+          ? { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+          : { echoCancellation: true, noiseSuppression: true },
       });
       streamRef.current = stream;
       chunksRef.current = [];

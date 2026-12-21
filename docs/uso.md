@@ -10,9 +10,16 @@ recorte y respetá las palabras que dijiste, los signos de pregunta y las tildes
 «querés». Probá la misma frase con cada referencia. La selección conserva el audio original y no
 garantiza que el modelo reproduzca el acento.
 
+Si estás en un lugar tranquilo y usás auriculares, probá **Pedir audio sin filtros al navegador**
+antes de grabar. El navegador puede ignorar el pedido. Si escuchás eco o ruido, desmarcá la opción y
+repetí la toma.
+
 1. En **Muestras**, elegí español y grabá en un lugar tranquilo, sin música. Mantené una distancia
    constante y hablá con el ritmo que querés reproducir.
-2. Escuchá la toma y registrá la autorización del titular. Podés revocarla.
+2. **Usar esta grabación** adjunta el audio al formulario. En **Tipo de referencia**, dejá **WAV ·
+   Qwen o XTTS**, revisá el nombre y pulsá **Crear** para guardarlo. Registrá la autorización y
+   elegí **Probar con Qwen** para empezar con 0.6B. Podés cambiar de modelo en **Clonar** sin volver
+   a grabar.
 3. En **Clonar**, elegí Voicebox y Qwen. Si el modelo falta, usá **Descargar modelo**. Para una
    prueba breve empezá por 0.6B.
 4. Con más de 30 segundos de audio, compará **Inicio de la toma** y **Habla continua**. Escuchá el

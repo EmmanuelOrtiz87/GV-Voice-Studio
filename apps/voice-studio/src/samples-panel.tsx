@@ -5,6 +5,7 @@ import { confirmAction } from '../../../packages/gv-design-system/browser/confir
  * CRUD de voice samples: lista, upload (multipart), delete.
  * Sin librería externa para forms — controlled inputs.
  */
+import { flushSync } from 'react-dom';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Mic, Trash2, Upload, Plus, Square, AudioLines, BookOpenCheck, Scissors, Volume2, Undo2 } from 'lucide-react';
 import { useT } from './i18n';
@@ -63,10 +64,10 @@ export default function SamplesPanel({ onCloneSample, onSamplesChanged }: { onCl
   const [busy, setBusy] = useState(false);
   const [engine, setEngine] = useState<SampleMeta['engine']>('coqui-xtts');
   const formRef = useRef<HTMLFormElement>(null);
+  const [cleanCapture, setCleanCapture] = useState(false);
+  const [attached, setAttached] = useState(false);
   const recorder = useVoiceRecorder();
-  useEffect(() => {
-    if (recorder.result) setShowForm(true);
-  }, [recorder.result]);
+
 
   const refresh = useCallback(async ({ list: readList = true, health = true } = {}) => {
     setReading(true);
@@ -132,6 +133,7 @@ export default function SamplesPanel({ onCloneSample, onSamplesChanged }: { onCl
       const label = String(fd.get('label') ?? '');
       setStatus({ text: t.sampleCreated(label), kind: 'ok' });
       setShowForm(false);
+      setAttached(false);
       form.reset();
       setEngine('coqui-xtts');
       await refresh();
@@ -215,7 +217,7 @@ export default function SamplesPanel({ onCloneSample, onSamplesChanged }: { onCl
     <div className="vs-panel">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
         <h2 style={{ margin: 0 }}>{t.tabSamples}</h2>
-        <button type="button" className="vs-btn vs-btn-primary" onClick={() => setShowForm((v) => !v)}>
+        <button type="button" className="vs-btn vs-btn-primary" onClick={() => { setAttached(false); setEngine('coqui-xtts'); setShowForm((v) => !v); }}>
           <Plus size={14} /> {t.newSample}
         </button>
       </div>
@@ -297,9 +299,14 @@ export default function SamplesPanel({ onCloneSample, onSamplesChanged }: { onCl
 
       {/* ── Grabador nativo ── */}
       <div className="vs-recorder">
+        <div className="vs-field" style={{ marginBottom: 12 }}>
+          <label><input type="checkbox" checked={cleanCapture} disabled={recorder.state.recording}
+            onChange={(e) => setCleanCapture(e.target.checked)} /> {t.cleanCapture}</label>
+          {cleanCapture && <small>{t.cleanHelp}</small>}
+        </div>
         <div className="vs-recorder-main">
           {!recorder.state.recording ? (
-            <button type="button" className="vs-btn vs-btn-primary vs-rec-btn" onClick={() => void recorder.start()}>
+            <button type="button" className="vs-btn vs-btn-primary vs-rec-btn" onClick={() => void recorder.start(cleanCapture)}>
               <Mic size={16} /> {t.recStart}
             </button>
           ) : (
@@ -317,6 +324,7 @@ export default function SamplesPanel({ onCloneSample, onSamplesChanged }: { onCl
         {recorder.state.error && <div className="vs-rec-error">{t.recError}: {recorder.state.error}</div>}
         {recorder.result && (
           <div className="vs-rec-result">
+            <small role="status" style={{ flexBasis: '100%' }}>{t.draftReady}</small>
             <AudioLines size={16} />
             <audio controls src={recorder.result.url} style={{ height: 36 }} />
               <a href={recorder.result.url} download={recorder.result.file.name}>{passage.save}</a>
@@ -324,6 +332,7 @@ export default function SamplesPanel({ onCloneSample, onSamplesChanged }: { onCl
               type="button"
               className="vs-btn vs-btn-primary"
               onClick={() => {
+                flushSync(() => setShowForm(true));
                 const input = document.getElementById('vs-ref') as HTMLInputElement | null;
                 if (!input) return;
                 const dt = new DataTransfer();
@@ -331,7 +340,10 @@ export default function SamplesPanel({ onCloneSample, onSamplesChanged }: { onCl
                 input.files = dt.files;
                 input.dispatchEvent(new Event('change', { bubbles: true }));
                 const label = document.getElementById('vs-label') as HTMLInputElement | null;
-                if (label && !label.value) label.value = 'Mi voz — muestra principal';
+                if (label && !label.value) label.value = locale === 'es' && conversation ? t.conversationName : passage.title;
+                setEngine('coqui-xtts');
+                setAttached(true);
+                label?.focus();
                 recorder.reset();
               }}
             >
@@ -347,6 +359,7 @@ export default function SamplesPanel({ onCloneSample, onSamplesChanged }: { onCl
 
       {showForm && (
         <form ref={formRef} onSubmit={(e) => void onSubmit(e)} style={{ marginBottom: 24 }}>
+          {attached && <p role="status">{t.draftAttached}</p>}
           <div className="vs-form-grid">
             <div className="vs-field">
               <label htmlFor="vs-label">{t.sampleLabel} <span className="vs-req">*</span></label>
@@ -365,12 +378,12 @@ export default function SamplesPanel({ onCloneSample, onSamplesChanged }: { onCl
             <div className="vs-field">
               <label htmlFor="vs-engine">{t.sampleEngine}</label>
               <select id="vs-engine" name="engine" value={engine} onChange={(e) => { setEngine(e.target.value as SampleMeta['engine']); setStatus({ text: '', kind: 'neutral' }); }}>
-                <option value="coqui-xtts">coqui-xtts (Apache 2.0)</option>
+                <option value="coqui-xtts">{t.wavLabel}</option>
                 <option value="openvoice-v2">openvoice-v2 (MIT)</option>
                 <option value="f5-tts">f5-tts (MIT)</option>
               </select>
-              <small role="status">{engine === 'openvoice-v2' ? t.openvoiceRequirement : engine === 'f5-tts' ? t.f5Requirement : t.xttsRequirement}</small>
-              {engines?.[engine] === false && <small role="status">{t.engineUnavailable}</small>}
+              <small role="status">{engine === 'openvoice-v2' ? t.openvoiceRequirement : engine === 'f5-tts' ? t.f5Requirement : t.wavHelp}</small>
+              {engines?.[engine] === false && !(engine === 'coqui-xtts' && engines.voicebox) && <small role="status">{t.engineUnavailable}</small>}
             </div>
             <div className="vs-field">
               <label htmlFor="vs-owner">{t.sampleOwner} <span className="vs-req">*</span></label>
@@ -382,15 +395,15 @@ export default function SamplesPanel({ onCloneSample, onSamplesChanged }: { onCl
             </div>
             <div className="vs-field">
               <label htmlFor="vs-ref">{t.upload} <span className="vs-req">*</span> <small className="vs-hint">{t.orRecord}</small></label>
-              <input id="vs-ref" name="ref" type="file" accept="audio/wav,audio/x-wav,.wav" required />
+              <input id="vs-ref" name="ref" onChange={() => setAttached(false)} type="file" accept="audio/wav,audio/x-wav,.wav" required />
             </div>
-            <div className="vs-field">
+            {engine === 'openvoice-v2' && <div className="vs-field">
               <label htmlFor="vs-tone">{t.uploadTone}</label>
-              <input id="vs-tone" name="tone" type="file" accept=".pkl,application/octet-stream" required={engine === 'openvoice-v2'} />
-            </div>
+              <input id="vs-tone" name="tone" type="file" accept=".pkl,application/octet-stream" required />
+            </div>}
           </div>
           <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
-            <button type="button" className="vs-btn" onClick={() => setShowForm(false)} disabled={busy}>
+            <button type="button" className="vs-btn" onClick={() => { setShowForm(false); setStatus({ text: '', kind: 'neutral' }); }} disabled={busy}>
               {t.cancel}
             </button>
             <button type="submit" className="vs-btn vs-btn-primary" disabled={busy}>
@@ -411,7 +424,7 @@ export default function SamplesPanel({ onCloneSample, onSamplesChanged }: { onCl
             <div key={s.id} className="vs-card">
               <div className="vs-card-label">{s.label}</div>
               <div className="vs-card-meta">
-                <span className="vs-card-engine">{s.engine}</span>
+                <span className="vs-card-engine">{s.engine === 'coqui-xtts' ? t.wavLabel : s.engine}</span>
                 <span>{s.lang}</span>
                 <span>{t.sampleSize(s.sizeBytes)}</span>
                 {s.hasTone && <span className="vs-pill on">tone.pkl</span>}
