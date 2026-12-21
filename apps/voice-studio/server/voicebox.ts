@@ -1,7 +1,7 @@
 /**
  * apps/voice-studio/server/voicebox.ts
  *
- * Bridge cliente contra Voicebox (jamiepine/voicebox, MIT) — sidecar externo
+ * Bridge cliente contra Voicebox (MIT) — sidecar externo
  * opcional en http://127.0.0.1:17493 (override: GV_SHORTS_VOICEBOX_URL).
  *
  * Qué aporta:
@@ -16,7 +16,7 @@
  *   POST /profiles/{id}/samples             — multipart file + Form reference_text (req)
  *   GET  /profiles/presets/{engine}         — {voices: [{voice_id, name, gender, language}]}
  *   POST /generate                          — {profile_id, text, language, engine?, instruct?}
- *   POST /generate/stream                   — audio/wav; contrato nativo v0.6.0
+ *   POST /generate/stream                   — audio/wav; contrato nativo
  *   POST /v1/audio/speech                   — solo bridges OpenAI anteriores; fallback nativo
  *
  * Idempotencia: `GV <sampleId> <sha256(ref.wav)[0:12]>`, preservando versiones anteriores.

@@ -1,5 +1,8 @@
 # Cómo preparar una voz
 
+En **Clonar**, elegí el tamaño de Qwen antes de generar el audio. Para comparar dos modelos, usá la
+misma toma y la misma frase. Revisá el resultado en el historial antes de volver a generar.
+
 Para una prueba rioplatense, abrí **Muestras → Texto para grabar → Conversación rioplatense**. Grabá
 entre 45 y 60 segundos como si mandaras un audio a alguien conocido. Podés improvisar.
 

@@ -33,19 +33,18 @@ con ejecutar `npm start`.
 ### Preparar la clonación local
 
 Si querés generar frases nuevas, instalá [Python 3.12](https://www.python.org/downloads/windows/) y
-[uv](https://docs.astral.sh/uv/getting-started/installation/). Cerrá el estudio y ejecutá estos
-comandos en la misma carpeta.
+[uv](https://docs.astral.sh/uv/getting-started/installation/). Cerrá el estudio, guardá una copia
+privada de `.runtime` si ya tenés perfiles y ejecutá estos comandos en la misma carpeta.
 
 ```sh
 npm run prepare:cpu
 npm start
 ```
 
-La preparación descarga [Voicebox 0.6.0](https://github.com/jamiepine/voicebox/tree/v0.6.0) y crea
-un entorno aislado. Reservá varios GB de disco y mantené la conexión durante las descargas. En
-**Clonar**, elegí **Voicebox → Qwen** y descargá **0.6B** para la primera prueba. Podés probar
-**1.7B** después con la misma frase. Para transcribir automáticamente también necesitás Whisper
-Base. Si preferís, escribí la transcripción a mano.
+La preparación descarga el motor de voz local y crea un entorno aislado. Reservá varios GB de disco
+y mantené la conexión durante las descargas. En **Clonar**, elegí **Voicebox → Qwen** y descargá
+**0.6B** para la primera prueba. Podés probar **1.7B** después con la misma frase. Para transcribir
+automáticamente también necesitás Whisper Base. Si preferís, escribí la transcripción a mano.
 
 ## Primeros pasos
 

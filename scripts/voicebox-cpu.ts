@@ -1,16 +1,16 @@
-/** Opt-in, pinned Voicebox 0.6.0 CPU backend for Qwen and Whisper. */
+/** Opt-in, pinned Voicebox 0.7.3 CPU backend for Qwen and Whisper. */
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { runSync } from '../src/core/run-command.js';
 
-const revision = '7b570438da7565e849ec08b16a469339985eaf8c';
-const sourceHash = 'd11c0a5be26031e81888c1b838c3fa6d4354d04eb7f031310d488b3c312255a1';
-const backendHash = '90ade7a45418fd50ed59a89e948e4f2758a0ddd12423d24196da0c042f51e8e0';
-const lockHash = 'f0cc9d0c1e615e9b0f2a5697e830ab07b701656da1e14008fce78491616eacf2';
+const revision = 'bb38a11a1bdbcc01103a3c6312baf8af767e3ac4';
+const sourceHash = '1f96a976f4607dbb8f1e30ab5c4a58d23279b0eb4cafc8e17e174431ed94d5cb';
+const backendHash = 'ab1e1cbcb133ef257afbec9d3452e9154c27e3973a7d3fb90be982cdf9a2c2ec';
+const lockHash = '7a0793f4940e7f9bccab96dfaed2cc5cad4a457c85d7708e733ccba394f71b08';
 const lock = join(import.meta.dirname, '../apps/voice-studio/voicebox-cpu.lock');
-const home = join(import.meta.dirname, '../.runtime/voicebox-runtime/fast-060');
+const home = join(import.meta.dirname, '../.runtime/voicebox-runtime/fast-073');
 const python = join(home, 'env/Scripts/python.exe');
 const marker = join(home, 'ready');
 const archive = join(home, 'source.zip');

@@ -31,32 +31,34 @@ describe('Voicebox native boundary', () => {
     });
     expect(result.wavBytes).toEqual(new Uint8Array([1, 2, 3]));
   });
-  it('propagates explicit Qwen 0.6B to native generation instead of silently defaulting to 1.7B', async () => {
-    let generated = false;
-    const fetchImpl = (async (url: unknown, init?: RequestInit) => {
-      const path = new URL(String(url)).pathname;
-      if (path === '/v1/audio/speech')
-        return Response.json({ detail: 'Not Found' }, { status: 404 });
-      if (path === '/profiles')
-        return Response.json([{ id: 'p1', name: 'GV sample', language: 'es' }]);
-      expect(path).toBe('/generate/stream');
-      const body = JSON.parse(String(init?.body));
-      expect(body).toMatchObject({
-        profile_id: 'p1',
-        language: 'es',
+  it.each(['0.6B', '1.7B'] as const)(
+    'preserves Qwen %s when the compatibility route exists',
+    async (modelSize) => {
+      let generated = false;
+      const fetchImpl = (async (url: unknown, init?: RequestInit) => {
+        const path = new URL(String(url)).pathname;
+        expect(path).not.toBe('/v1/audio/speech');
+        if (path === '/profiles')
+          return Response.json([{ id: 'p1', name: 'GV sample', language: 'es' }]);
+        expect(path).toBe('/generate/stream');
+        const body = JSON.parse(String(init?.body));
+        expect(body).toMatchObject({
+          profile_id: 'p1',
+          language: 'es',
+          engine: 'qwen',
+          model_size: modelSize,
+        });
+        generated = true;
+        return new Response(new Uint8Array([1, 2, 3]));
+      }) as typeof fetch;
+      await voiceboxGenerate({
+        voice: 'GV sample',
+        text: 'Hola mundo',
         engine: 'qwen',
-        model_size: '0.6B',
+        modelSize,
+        fetchImpl,
       });
-      generated = true;
-      return new Response(new Uint8Array([1, 2, 3]));
-    }) as typeof fetch;
-    await voiceboxGenerate({
-      voice: 'GV sample',
-      text: 'Hola mundo',
-      engine: 'qwen',
-      modelSize: '0.6B',
-      fetchImpl,
-    });
-    expect(generated).toBe(true);
-  });
+      expect(generated).toBe(true);
+    },
+  );
 });

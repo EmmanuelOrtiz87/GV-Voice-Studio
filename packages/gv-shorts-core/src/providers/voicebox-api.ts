@@ -28,15 +28,18 @@ export async function requestVoiceboxSpeech(opts: {
     return response;
   };
   // A preset ID can also be a custom profile name. Resolve the native catalog first.
-  let response = opts.presetOnly
-    ? undefined
-    : await request('/v1/audio/speech', {
-        input: opts.text,
-        voice: opts.voice,
-        response_format: 'wav',
-        ...(opts.engine ? { model: opts.engine } : {}),
-        ...(opts.instructions ? { instructions: opts.instructions } : {}),
-      });
+  // The compatibility endpoint chooses the default variant for an engine name.
+  // Only the native request carries the model_size selected in Voice Studio.
+  let response =
+    opts.presetOnly || opts.modelSize
+      ? undefined
+      : await request('/v1/audio/speech', {
+          input: opts.text,
+          voice: opts.voice,
+          response_format: 'wav',
+          ...(opts.engine ? { model: opts.engine } : {}),
+          ...(opts.instructions ? { instructions: opts.instructions } : {}),
+        });
   // Only a missing route enables native discovery; never duplicate failed inference.
   const errorBody =
     response?.status === 404
